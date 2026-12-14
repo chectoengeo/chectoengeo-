@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChectoEngeo — Protótipo Acadêmico</title>
+  <style>
+    :root {
+      --verde-escuro: #144526;
+      --verde-medio: #1e6036;
+      --verde-claro-bg: #f3f8f4;
+      --branco: #ffffff;
+      --texto: #18221b;
+      --texto-suave: #4c5d52;
+      --borda: #d4e2d8;
+      --dourado: #d9b44a;
+      --aviso-bg: #fff9e6;
+      --aviso-borda: #e6c86e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--verde-claro-bg);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: var(--verde-escuro);
+      color: var(--branco);
+      padding: 20px 16px 14px;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .brand-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      color: var(--dourado);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    nav {
+      background-color: var(--verde-medio);
+      padding: 0 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.9);
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--branco);
+      border-bottom-color: var(--dourado);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .banner-demo {
+      background-color: var(--aviso-bg);
+      border: 1px solid var(--aviso-borda);
+      color: #4f3d09;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h2 {
+      color: var(--verde-escuro);
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      color: var(--verde-escuro);
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .grid-modulos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 6px rgba(20, 69, 38, 0.05);
+    }
+
+    .card p {
+      color: var(--texto-suave);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      background-color: var(--verde-escuro);
+      color: var(--branco);
+      border: none;
+      border-radius: 7px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: var(--verde-medio);
+    }
+
+    .btn-secundario {
+      background-color: #e6efe8;
+      color: var(--verde-escuro);
+    }
+
+    .btn-secundario:hover {
+      background-color: #d4e4d8;
+    }
+
+    .painel-box {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      color: var(--texto);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #b9ccbe;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--texto);
+    }
+
+    .resultado-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 8px;
+      background-color: #eef6f0;
+      border: 1px solid #b8d5c0;
+    }
+
+    .mapa-ilustrativo {
+      margin-top: 12px;
+      height: 170px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(30, 96, 54, 0.16), rgba(217, 180, 74, 0.2)),
+        repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(20, 69, 38, 0.08) 24px),
+        repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(20, 69, 38, 0.08) 24px);
+      border: 1px dashed var(--verde-medio);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.9rem;
+      color: var(--verde-escuro);
+      font-weight: 600;
+    }
+
+    .lista-historico {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-historico {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.92rem;
+    }
+
+    .preco-destaque {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--verde-escuro);
+      margin: 6px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e5f0e8;
+      color: var(--verde-escuro);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-title">ChectoEngeo</div>
+      <div class="brand-tagline">Tecnologia que conecta o campo ao futuro</div>
+    </div>
+  </header>
+
+  <nav aria-label="Navegação principal">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="inicio">Início</button>
+      <button class="nav-btn" data-tab="ferramentas">Ferramentas</button>
+      <button class="nav-btn" data-tab="projetos">Projetos</button>
+      <button class="nav-btn" data-tab="planos">Planos</button>
+      <button class="nav-btn" data-tab="suporte">Suporte</button>
+      <button class="nav-btn" data-tab="perfil">Perfil</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="banner-demo">
+      <strong>Protótipo Acadêmico (2026):</strong> Demonstração interativa de interface e fluxo. Os processamentos, mapas, indicadores e valores de planos são ilustrativos e não possuem validade técnica nem cobrança real[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span).
+    </div>
+
+    <!-- INÍCIO -->
+    <section id="inicio" class="section active">
+      <h2>Nossas soluções</h2>
+      <div class="grid-modulos" id="cards-inicio"></div>
+    </section>
+
+    <!-- FERRAMENTAS -->
+    <section id="ferramentas" class="section">
+      <h2>Ferramentas e simulação</h2>
+      <div class="painel-box">
+        <div class="form-group">
+          <label for="modulo-select">Módulo selecionado</label>
+          <select id="modulo-select"></select>
+        </div>
+        <div class="form-group">
+          <label for="propriedade-input">Nome da propriedade ou projeto</label>
+          <input id="propriedade-input" type="text" placeholder="Ex.: Fazenda Modelo" value="Fazenda Modelo" />
+        </div>
+        <div class="form-group">
+          <label for="tipo-analise-select">Tipo de análise / saída demonstrativa</label>
+          <select id="tipo-analise-select">
+            <option value="Mapa temático e perímetro">Mapa temático e perímetro</option>
+            <option value="Indicadores de área e uso do solo">Indicadores de área e uso do solo</option>
+            <option value="Relatório ilustrativo de monitoramento">Relatório ilustrativo de monitoramento</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="arquivo-input">Arquivo opcional (KML, KMZ, SHP, ZIP, GeoJSON, GeoTIFF)</label>
+          <input id="arquivo-input" type="file" accept=".kml,.kmz,.shp,.zip,.geojson,.json,.tif,.tiff" />
+        </div>
+        <button class="btn" id="btn-simular">Simular processamento</button>
+
+        <div id="resultado-simulacao" class="resultado-box" style="display: none;"></div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="section">
+      <h2>Projetos (histórico da sessão)</h2>
+      <div class="painel-box">
+        <p style="margin-bottom: 12px; color: var(--texto-suave);">
+          Registros simulados nesta sessão do navegador[span_6](start_span)[span_6](end_span).
+        </p>
+        <div id="lista-projetos" class="lista-historico">
+          <div class="item-historico">
+            <strong>Fazenda Modelo</strong> — Módulo: <em>Maps</em> | Área fictícia: <strong>125,8 ha</strong> | Status: <strong>Concluído (ilustrativo)</strong>[span_7](start_span)[span_7](end_span)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos" class="section">
+      <h2>Planos comerciais propostos (demonstrativos)</h2>
+      <div class="grid-modulos">
+        <div class="card">
+          <div>
+            <span class="badge">Demonstrativo</span>
+            <h3>Basic</h3>
+            <div class="preco-destaque">R$ 499,90<span style="font-size: 0.85rem; font-weight: 400;">/mês</span></div>
+            <p>Mapas e cálculos essenciais.</p>
+          </div>
+          <button class="btn btn-secundario" onclick="selecionarPlanoDemo('Basic (R$ 499,90/mês)')">Selecionar (simulação)</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">Demonstrativo</span>
+            <h3>Pro</h3>
+            <div class="preco-destaque">R$ 1.499,90<span style="font-size: 0.85rem; font-weight: 400;">/mês</span></div>
+            <p>NDVI e automação ambiental avançada.</p>
+          </div>
+          <button class="btn btn-secundario" onclick="selecionarPlanoDemo('Pro (R$ 1.499,90/mês)')">Selecionar (simulação)</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">Demonstrativo</span>
+            <h3>Enterprise</h3>
+            <div class="preco-destaque">R$ 2.499,90<span style="font-size: 0.85rem; font-weight: 400;">/mês</span></div>
+            <p>Integrações e processamento em lote.</p>
+          </div>
+          <button class="btn btn-secundario" onclick="selecionarPlanoDemo('Enterprise (R$ 2.499,90/mês)')">Selecionar (simulação)</button>
+        </div>
+      </div>
+
+      <div class="painel-box">
+        <h3>Outras modalidades propostas (sem cobrança real)</h3>
+        <p style="margin-top: 8px; color: var(--texto-suave);">
+          • <strong>Pacote avulso:</strong> R$ 99,90<br />
+          • <strong>Projeto personalizado:</strong> a partir de R$ 1.500,00<br />
+          • <strong>Treinamento:</strong> R$ 800,00 por sessão
+        </p>
+        <div id="aviso-plano" style="margin-top: 12px; font-weight: 600; color: var(--verde-escuro);"></div>
+      </div>
+    </section>
+
+    <!-- SUPORTE -->
+    <section id="suporte" class="section">
+      <h2>Suporte (simulação de atendimento)</h2>
+      <div class="painel-box">
+        <div class="form-group">
+          <label for="suporte-assunto">Assunto</label>
+          <input id="suporte-assunto" type="text" placeholder="Ex.: Dúvida sobre camadas ou fluxo demonstrativo" />
+        </div>
+        <div class="form-group">
+          <label for="suporte-msg">Mensagem</label>
+          <textarea id="suporte-msg" rows="3" placeholder="Escreva sua mensagem demonstrativa..."></textarea>
+        </div>
+        <button class="btn" id="btn-suporte">Registrar atendimento simulado</button>
+        <div id="resposta-suporte" style="margin-top: 12px; font-weight: 600; color: var(--verde-escuro);"></div>
+      </div>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="perfil" class="section">
+      <h2>Perfil do usuário</h2>
+      <div class="painel-box">
+        <div class="form-group">
+          <label for="perfil-nome">Nome / Identificação</label>
+          <input id="perfil-nome" type="text" value="Usuário Demonstrativo — ChectoEngeo" />
+        </div>
+        <div class="form-group">
+          <label for="perfil-area">Atuação</label>
+          <input id="perfil-area" type="text" value="Engenharia Agrícola / Geoprocessamento" />
+        </div>
+        <button class="btn" id="btn-perfil">Salvar na sessão</button>
+        <div id="resposta-perfil" style="margin-top: 12px; font-weight: 600; color: var(--verde-escuro);"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const modulos = [
+      { id: "Ambiental", subtitulo: "CAR e PRADA", detalhe: "CAR, PRADA, áreas ambientais e uso do solo." },
+      { id: "Agro", subtitulo: "NDVI e lavouras", detalhe: "NDVI, monitoramento de lavouras e vigor vegetativo." },
+      { id: "Sat", subtitulo: "Imagens de satélite", detalhe: "Sentinel-2, Landsat, CBERS e Planet (licença necessária)." },
+      { id: "Maps", subtitulo: "Mapas automatizados", detalhe: "Mapas de localização, área, perímetro e mapas temáticos." },
+      { id: "Topo", subtitulo: "Análises de terreno", detalhe: "Curvas de nível, declividade e modelo digital de terreno." },
+      { id: "Custom", subtitulo: "Scripts personalizados", detalhe: "Scripts personalizados, processamento em lote e integrações." }
+    ];
+
+    const cardsInicio = document.getElementById("cards-inicio");
+    const moduloSelect = document.getElementById("modulo-select");
+
+    modulos.forEach((m) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div>
+          <h3>${m.id}</h3>
+          <p><strong>${m.subtitulo}</strong> — ${m.detalhe}</p>
+        </div>
+        <button class="btn" onclick="abrirModulo('${m.id}')">Acessar</button>
+      `;
+      cardsInicio.appendChild(card);
+
+      const opt = document.createElement("option");
+      opt.value = m.id;
+      opt.textContent = `${m.id} — ${m.subtitulo}`;
+      moduloSelect.appendChild(opt);
+    });
+
+    const navBtns = document.querySelectorAll(".nav-btn");
+    const sections = document.querySelectorAll(".section");
+
+    function ativarAba(tabId) {
+      navBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      sections.forEach((s) => s.classList.toggle("active", s.id === tabId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navBtns.forEach((btn) => {
+      btn.addEventListener("click", () => ativarAba(btn.dataset.tab));
+    });
+
+    function abrirModulo(nomeModulo) {
+      moduloSelect.value = nomeModulo;
+      ativarAba("ferramentas");
+    }
+
+    document.getElementById("btn-simular").addEventListener("click", () => {
+      const modulo = moduloSelect.value;
+      const propriedade = document.getElementById("propriedade-input").value.trim() || "Propriedade Sem Nome";
+      const tipo = document.getElementById("tipo-analise-select").value;
+      const arquivoObj = document.getElementById("arquivo-input").files[0];
+      const nomeArquivo = arquivoObj ? arquivoObj.name : "Nenhum arquivo selecionado (opcional)";
+      const areaFicticia = (85 + ((propriedade.length * 13.7) % 240)).toFixed(1).replace(".", ",");
+
+      const box = document.getElementById("resultado-simulacao");
+      box.style.display = "block";
+      box.innerHTML = `
+        <h3>Relatório demonstrativo — ${modulo}</h3>
+        <p><strong>Projeto:</strong> ${propriedade}</p>
+        <p><strong>Análise:</strong> ${tipo}</p>
+        <p><strong>Arquivo:</strong> ${nomeArquivo}</p>
+        <p><strong>Área fictícia:</strong> ${areaFicticia} ha | <strong>Status:</strong> Concluído (ilustrativo)</p>
+        <div class="mapa-ilustrativo">
+          Prévia ilustrativa (${modulo}) — ${propriedade}<br/>Sem validade técnica ou processamento real
+        </div>
+      `;
+
+      const lista = document.getElementById("lista-projetos");
+      const novoItem = document.createElement("div");
+      novoItem.className = "item-historico";
+      novoItem.innerHTML = `
+        <strong>${propriedade}</strong> — Módulo: <em>${modulo}</em> | Área fictícia: <strong>${areaFicticia} ha</strong> | Status: <strong>Concluído (ilustrativo)</strong>
+      `;
+      lista.prepend(novoItem);
+    });
+
+    function selecionarPlanoDemo(nomePlano) {
+      document.getElementById("aviso-plano").textContent =
+        `Seleção demonstrativa registrada: ${nomePlano} (sem cobrança real).`;
+    }
+
+    document.getElementById("btn-suporte").addEventListener("click", () => {
+      const assunto = document.getElementById("suporte-assunto").value.trim() || "Atendimento geral";
+      document.getElementById("resposta-suporte").textContent =
+        `Solicitação simulada registrada: "${assunto}".`;
+    });
+
+    document.getElementById("btn-perfil").addEventListener("click", () => {
+      const nome = document.getElementById("perfil-nome").value.trim() || "Usuário";
+      document.getElementById("resposta-perfil").textContent =
+        `Dados de "${nome}" salvos apenas nesta sessão.`;
+    });
+  </script>
+</body>
+</html>
