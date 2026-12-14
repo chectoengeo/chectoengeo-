@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+   <link rel="manifest" href="manifest.json">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChectoEngeo — Protótipo Acadêmico</title>
@@ -516,14 +517,5 @@
         `Dados de "${nome}" salvos apenas nesta sessão.`;
     });
   </script>
-  ​<script>
-const manifestData = { name: "ChectoEngeo", short_name: "ChectoEngeo", start_url: "./", display: "standalone", background_color: "#f3f8f4", theme_color: "#144526" };
-const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
-const manifestURL = URL.createObjectURL(blob);
-    const link = document.createElement("link");
-link.rel = "manifest";
-link.href = manifestURL;
-document.head.appendChild(link);
-</script>
 </body>
 </html>
